@@ -13,6 +13,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import jakarta.validation.Valid;
+
 @RestController
 @RequestMapping("/api/salas")
 
@@ -35,12 +37,12 @@ public class SalaController {
 
     @PostMapping 
     @ResponseStatus(HttpStatus.CREATED)
-    public Sala crear(@RequestBody Sala sala) {
-        return service.crear(sala);
+    public Sala crear(@Valid @RequestBody Sala datos) {
+        return service.crear(datos);
     }
 
     @PutMapping("/{id}")
-    public Sala actualizar(@PathVariable Long id, @RequestBody Sala datos) {
+    public Sala actualizar(@PathVariable Long id, @Valid @RequestBody Sala datos) {
         return service.actualizar(id, datos);
     }
 

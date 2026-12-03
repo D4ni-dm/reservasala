@@ -23,12 +23,20 @@ public class SalaService {
     }
 
     public Sala crear(Sala datos) {
+        if (repo.existsByNombre(datos.getNombre())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Ya existe una sala con ese nombre.");
+        }
+
         Sala nueva = new Sala(datos.getNombre(), datos.getCapacidad(), datos.getUbicacion());
         return repo.save(nueva);
     }
 
     public Sala actualizar(Long id, Sala datos) {
         Sala sala = buscar(id);
+
+        if (repo.existsByNombreAndIdNot(datos.getNombre(), id)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Ya existe una sala con ese nombre.");
+        }
 
         sala.setNombre(datos.getNombre());
         sala.setCapacidad(datos.getCapacidad());

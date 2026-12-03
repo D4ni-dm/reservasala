@@ -6,6 +6,9 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.Entity;
 
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+
 @Entity 
 public class Sala {
     @Id
@@ -13,8 +16,10 @@ public class Sala {
     private Long id;
 
     @Column(nullable = false, unique = true)
+    @NotBlank 
     private String nombre;
 
+    @Min(1)
     private int capacidad;
 
     private String ubicacion;
