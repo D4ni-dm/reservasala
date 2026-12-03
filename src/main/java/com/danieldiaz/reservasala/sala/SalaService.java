@@ -22,8 +22,9 @@ public class SalaService {
         return repo.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Sala no encontrada"));
     }
 
-    public Sala crear(Sala sala) {
-        return repo.save(sala);
+    public Sala crear(Sala datos) {
+        Sala nueva = new Sala(datos.getNombre(), datos.getCapacidad(), datos.getUbicacion());
+        return repo.save(nueva);
     }
 
     public Sala actualizar(Long id, Sala datos) {
