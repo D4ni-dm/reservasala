@@ -13,9 +13,9 @@ public class SalaService {
     private final SalaRepository repo;
     private final ReservaRepository reservaRepo;
 
-    public SalaService(SalaRepository repo, ReservaRepository reseservaRepo) {
+    public SalaService(SalaRepository repo, ReservaRepository reservaRepo) {
         this.repo = repo;
-        this.reservaRepo = reseservaRepo;
+        this.reservaRepo = reservaRepo;
     }
 
     public List<Sala> listar() {
