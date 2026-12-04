@@ -28,7 +28,13 @@ public class ReservaService {
     }
 
     public Reserva crear(ReservaRequest req) {
+        if (!req.fin().isAfter(req.inicio())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "La hora de fin debe ser posterior a la de inicio");
+        }
         Sala sala = salaService.buscar(req.salaId());
+        if (repo.existsBySalaIdAndInicioLessThanAndFinGreaterThan(sala.getId(), req.fin(), req.inicio())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "La sala ya está reservada en ese horario");
+        }
         return repo.save(new Reserva(sala, req.titulo(), req.responsable(), req.inicio(), req.fin()));
     }
 
