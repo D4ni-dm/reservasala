@@ -20,7 +20,7 @@ public class AuthController {
 
     @PostMapping("/registro")
     @ResponseStatus(HttpStatus.CREATED)
-    public UsuarioResponse crear(@Valid @RequestBody RegistroRequest req) {
+    public UsuarioResponse registrar(@Valid @RequestBody RegistroRequest req) {
         return service.registrar(req);
     }
 }
