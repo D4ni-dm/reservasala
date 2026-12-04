@@ -6,12 +6,16 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
+import com.danieldiaz.reservasala.reserva.ReservaRepository;
+
 @Service 
 public class SalaService {
     private final SalaRepository repo;
+    private final ReservaRepository reservaRepo;
 
-    public SalaService(SalaRepository repo) {
+    public SalaService(SalaRepository repo, ReservaRepository reservaRepo) {
         this.repo = repo;
+        this.reservaRepo = reservaRepo;
     }
 
     public List<Sala> listar() {
@@ -47,6 +51,10 @@ public class SalaService {
 
     public void borrar(Long id) {
         Sala sala = buscar(id);
+
+        if (reservaRepo.existsBySalaId(id)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "No se puede borrar una sala con reservas.");
+        }
 
         repo.delete(sala);
     }
