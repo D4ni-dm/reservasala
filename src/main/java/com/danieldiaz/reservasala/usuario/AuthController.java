@@ -23,4 +23,9 @@ public class AuthController {
     public UsuarioResponse registrar(@Valid @RequestBody RegistroRequest req) {
         return service.registrar(req);
     }
+
+    @PostMapping("/login")
+    public TokenResponse login(@Valid @RequestBody LoginRequest req) {
+        return service.login(req);
+    }
 }
