@@ -8,7 +8,6 @@ import jakarta.validation.constraints.NotNull;
 public record ReservaRequest (
     @NotNull Long salaId, 
     @NotBlank String titulo, 
-    @NotBlank String responsable, 
     @NotNull LocalDateTime inicio, 
     @NotNull LocalDateTime fin
 ) {}
