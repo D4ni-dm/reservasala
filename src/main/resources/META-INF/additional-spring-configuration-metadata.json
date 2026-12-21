@@ -1,0 +1,12 @@
+{"properties": [
+  {
+    "name": "jwt.secreto",
+    "type": "java.lang.String",
+    "description": "Clave HMAC en Base64 para firmar los JWT'"
+  },
+  {
+    "name": "jwt.duracion-horas",
+    "type": "java.lang.String",
+    "description": "Horas de validez del token"
+  }
+]}

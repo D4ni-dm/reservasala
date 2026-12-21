@@ -3,6 +3,7 @@ package com.danieldiaz.reservasala.reserva;
 import java.time.LocalDateTime;
 
 import com.danieldiaz.reservasala.sala.Sala;
+import com.danieldiaz.reservasala.usuario.Usuario;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -26,22 +27,23 @@ public class Reserva {
     private String titulo;
 
     @Column(nullable = false)
-    private String responsable;
-
-    @Column(nullable = false)
     private LocalDateTime inicio;
 
     @Column(nullable = false)
     private LocalDateTime fin;
 
+    @ManyToOne 
+    @JoinColumn(name = "usuario_id", nullable = false)
+    private Usuario usuario;
+
     protected Reserva() {}
 
-    public Reserva(Sala sala, String titulo, String responsable, LocalDateTime inicio, LocalDateTime fin) {
+    public Reserva(Sala sala, String titulo, LocalDateTime inicio, LocalDateTime fin, Usuario usuario) {
         this.sala = sala;
         this.titulo = titulo;
-        this.responsable = responsable;
         this.inicio = inicio;
         this.fin = fin;
+        this.usuario = usuario;
     }
 
     public Long getId() {
@@ -64,14 +66,6 @@ public class Reserva {
         this.titulo = titulo;
     }
 
-    public String getResponsable() {
-        return responsable;
-    }
-
-    public void setResponsable(String responsable) {
-        this.responsable = responsable;
-    }
-
     public LocalDateTime getInicio() {
         return inicio;
     }
@@ -86,5 +80,9 @@ public class Reserva {
 
     public void setFin(LocalDateTime fin) {
         this.fin = fin;
+    }
+
+    public Usuario getUsuario() {
+        return usuario;
     }
 }

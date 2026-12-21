@@ -3,6 +3,8 @@ package com.danieldiaz.reservasala.reserva;
 import java.util.List;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -24,24 +26,24 @@ public class ReservaController {
     }
 
     @GetMapping 
-    public List<Reserva> listar() {
+    public List<ReservaResponse> listar() {
         return service.listar();
     }
 
     @GetMapping("/{id}")
-    public Reserva buscar(@PathVariable Long id) {
+    public ReservaResponse buscar(@PathVariable Long id) {
         return service.buscar(id);
     }
 
     @PostMapping 
     @ResponseStatus(HttpStatus.CREATED)
-    public Reserva crear(@Valid @RequestBody ReservaRequest req) {
-        return service.crear(req);
+    public ReservaResponse crear(@Valid @RequestBody ReservaRequest req, @AuthenticationPrincipal Jwt jwt) {
+        return service.crear(req, Long.valueOf(jwt.getSubject()));
     }
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void borrar(@PathVariable Long id) {
-        service.borrar(id);
+    public void borrar(@PathVariable Long id, @AuthenticationPrincipal Jwt jwt) {
+        service.borrar(id, Long.valueOf(jwt.getSubject()));
     }
 }
