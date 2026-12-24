@@ -89,4 +89,21 @@ public class SeguridadTest {
         ).andExpect(status().isOk())
         .andExpect(jsonPath("$.token").isNotEmpty());
     }
+
+    @Test
+    void corsPermiteElOrigenDelFrontend() throws Exception {
+        mvc.perform(options("/api/salas")
+            .header("Origin", "http://localhost:5173")
+            .header("Access-Control-Request-Method", "POST")
+        ).andExpect(status().isOk())
+        .andExpect(header().string("Access-Control-Allow-Origin", "http://localhost:5173"));
+    }
+
+    @Test
+    void corsRechazaOtrosOrigenes() throws Exception {
+        mvc.perform(options("/api/salas")
+            .header("Origin", "http://web-malvada.com")
+            .header("Access-Control-Request-Method", "POST")
+        ).andExpect(status().isForbidden());
+    }
 }
