@@ -39,8 +39,17 @@ function AuthProvider({ children }) {
         await login(email, password)
     }
 
+    async function apiAuth(ruta, opciones) {
+        try {
+            return await api(ruta, { ...opciones, token })
+        } catch (err) {
+            if (err.status === 401) logout()
+            throw err
+        }
+    }
+
     return(
-        <AuthContext value={{ token, login, logout, usuario, registrar }}>
+        <AuthContext value={{ token, login, logout, usuario, registrar, apiAuth }}>
             {children}
         </AuthContext>
     )

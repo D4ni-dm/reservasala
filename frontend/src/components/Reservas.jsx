@@ -11,10 +11,7 @@ function Reservas({ sala }) {
 
     async function cancelar(id) {
         try {
-            await api(`/reservas/${id}`, {
-                method: 'DELETE',
-                token: auth.token
-            })
+            await auth.apiAuth(`/reservas/${id}`, { method: 'DELETE' })
             setReservas(reservas.filter(r => r.id !== id))
         } catch (err) {
             setError(err.message)
