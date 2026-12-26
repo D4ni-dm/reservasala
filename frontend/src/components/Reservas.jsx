@@ -10,6 +10,7 @@ function Reservas({ sala }) {
     const auth = useContext(AuthContext)
 
     async function cancelar(id) {
+        setError('')
         try {
             await auth.apiAuth(`/reservas/${id}`, { method: 'DELETE' })
             setReservas(reservas.filter(r => r.id !== id))
@@ -20,14 +21,14 @@ function Reservas({ sala }) {
 
     useEffect(() => {api('/reservas').then(setReservas).catch(e => setError(e.message))}, [])
 
-    if (error) return <p role="alert">{error}</p>
-    if (!reservas) return <p>Cargando...</p>
+    if (!reservas) return <p>{error || 'Cargando...'}</p>
 
     const deLaSala = reservas.filter(c => c.salaId === sala.id)
 
     return (
         <>
             <h3>Reservas de la {sala.nombre}</h3>
+            {error && <p role="alert">{error}</p>}
             {deLaSala.length === 0 
                 ? <p>No hay reservas todavía</p>
                 : <ul>
