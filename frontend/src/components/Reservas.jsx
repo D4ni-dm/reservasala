@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import { api } from "../api.js"
+import ReservaForm from "./ReservaForm.jsx"
 
 function Reservas({ sala }) {
     const [reservas, setReservas] = useState(null)
@@ -12,18 +13,18 @@ function Reservas({ sala }) {
 
     const deLaSala = reservas.filter(c => c.salaId === sala.id)
 
-    if (deLaSala.length === 0) return <p>No hay reservas todavía</p>
-
     return (
         <>
             <h3>Reservas de la {sala.nombre}</h3>
-            <ul>
-                {deLaSala.map(reserva =>
-                    <li key={reserva.id}>
-                        {reserva.titulo}
-                    </li>
-                )}
-            </ul>
+            {deLaSala.length === 0 
+                ? <p>No hay reservas todavía</p>
+                : <ul>
+                    {deLaSala.map(reserva =>
+                        <li key={reserva.id}>{reserva.titulo}</li>
+                    )}
+                </ul>
+            }
+            <ReservaForm sala={sala} />
         </>
     )
 }
