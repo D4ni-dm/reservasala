@@ -8,6 +8,7 @@ public record ReservaResponse (
     String salaNombre,
     String titulo,
     String responsable,
+    Long usuarioId,
     LocalDateTime inicio,
     LocalDateTime fin
 ) {
@@ -18,6 +19,7 @@ public record ReservaResponse (
             reserva.getSala().getNombre(), 
             reserva.getTitulo(), 
             reserva.getUsuario().getNombre(),
+            reserva.getUsuario().getId(),
             reserva.getInicio(), 
             reserva.getFin()
         );
