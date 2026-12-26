@@ -24,7 +24,7 @@ function Reservas({ sala }) {
                     )}
                 </ul>
             }
-            <ReservaForm sala={sala} />
+            <ReservaForm sala={sala} onCreada={nueva => setReservas([...reservas, nueva])} />
         </>
     )
 }

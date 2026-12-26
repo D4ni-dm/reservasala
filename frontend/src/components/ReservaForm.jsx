@@ -2,7 +2,7 @@ import { useContext, useState } from "react"
 import { AuthContext } from "../AuthContext.js"
 import { api } from "../api.js"
 
-function ReservaForm({ sala }) {
+function ReservaForm({ sala, onCreada }) {
     const [titulo, setTitulo] = useState('')
     const [inicio, setInicio] = useState('')
     const [fin, setFin] = useState('')
@@ -14,11 +14,15 @@ function ReservaForm({ sala }) {
         e.preventDefault()
         setError('')
         try {
-            await api('/reservas', {
+            const nueva = await api('/reservas', {
                 method: 'POST',
                 token: auth.token,
                 body: { salaId: sala.id, titulo, inicio, fin },
             })
+            onCreada(nueva)
+            setTitulo('')
+            setInicio('')
+            setFin('')
         } catch (err) {
             setError(err.message)
         }
