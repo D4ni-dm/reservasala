@@ -1,10 +1,25 @@
-import { useEffect, useState } from "react"
+import { useContext, useEffect, useState } from "react"
+import { AuthContext } from "../AuthContext.js"
 import { api } from "../api.js"
 import ReservaForm from "./ReservaForm.jsx"
 
 function Reservas({ sala }) {
     const [reservas, setReservas] = useState(null)
     const [error, setError] = useState('')
+
+    const auth = useContext(AuthContext)
+
+    async function cancelar(id) {
+        try {
+            await api(`/reservas/${id}`, {
+                method: 'DELETE',
+                token: auth.token
+            })
+            setReservas(reservas.filter(r => r.id !== id))
+        } catch (err) {
+            setError(err.message)
+        }
+    }
 
     useEffect(() => {api('/reservas').then(setReservas).catch(e => setError(e.message))}, [])
 
@@ -20,7 +35,10 @@ function Reservas({ sala }) {
                 ? <p>No hay reservas todavía</p>
                 : <ul>
                     {deLaSala.map(reserva =>
-                        <li key={reserva.id}>{reserva.titulo}</li>
+                        <li key={reserva.id}>
+                            {reserva.titulo}
+                            {String(reserva.usuarioId) === auth.usuario.sub && <button onClick={() => cancelar(reserva.id)}>Cancelar</button>}
+                        </li>
                     )}
                 </ul>
             }
