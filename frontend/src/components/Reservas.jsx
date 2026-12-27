@@ -3,6 +3,8 @@ import { AuthContext } from "../AuthContext.js"
 import { api } from "../api.js"
 import ReservaForm from "./ReservaForm.jsx"
 
+const formatear = fecha => new Date(fecha).toLocaleString('es-ES', { dateStyle: 'short', timeStyle: 'short' })
+
 function Reservas({ sala }) {
     const [reservas, setReservas] = useState(null)
     const [error, setError] = useState('')
@@ -23,7 +25,7 @@ function Reservas({ sala }) {
 
     if (!reservas) return <p>{error || 'Cargando...'}</p>
 
-    const deLaSala = reservas.filter(c => c.salaId === sala.id)
+    const deLaSala = reservas.filter(c => c.salaId === sala.id).sort((a, b) => a.inicio.localeCompare(b.inicio))
 
     return (
         <>
@@ -34,8 +36,8 @@ function Reservas({ sala }) {
                 : <ul>
                     {deLaSala.map(reserva =>
                         <li key={reserva.id}>
-                            {reserva.titulo}
-                            {String(reserva.usuarioId) === auth.usuario.sub && <button onClick={() => cancelar(reserva.id)}>Cancelar</button>}
+                            {reserva.titulo} ({reserva.responsable}): de {formatear(reserva.inicio)} a {formatear(reserva.fin)}
+                            {String(reserva.usuarioId) === auth.usuario.sub && <button onClick={() => cancelar(reserva.id)}>Cancelar</button>}               
                         </li>
                     )}
                 </ul>
