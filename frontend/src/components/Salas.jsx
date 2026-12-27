@@ -19,7 +19,8 @@ function Salas() {
             <ul>
                 {salas.map(sala => 
                     <li key={sala.id}>
-                        {sala.nombre}
+                        {sala.nombre} - {sala.capacidad} personas
+                        {sala.ubicacion && <span> · {sala.ubicacion}</span>}
                         <button onClick={() => setElegida(sala)}>Ver reservas</button>
                     </li>
                 )}
