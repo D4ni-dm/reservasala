@@ -34,7 +34,7 @@ function ReservaForm({ sala, onCreada }) {
     }
 
     return (
-        <form onSubmit={enviar}>
+        <form onSubmit={enviar} className="mt-4 flex flex-col gap-2 rounded-lg bg-white p-4 shadow">
             <label htmlFor="titulo">Título</label>
             <input id="titulo" type="text" value={titulo} onChange={e => setTitulo(e.target.value)} />
             {campos.titulo && <p role="alert">{campos.titulo}</p>}

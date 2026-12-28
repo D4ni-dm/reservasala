@@ -38,7 +38,7 @@ function LoginForm() {
     }
 
     return (
-        <form onSubmit={enviar}>
+        <form onSubmit={enviar} className="mt-4 flex flex-col gap-2 rounded-lg bg-white p-4 shadow">
             {registro && (
                 <>
                     <label htmlFor="nombre">Nombre</label>

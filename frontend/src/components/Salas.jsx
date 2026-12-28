@@ -16,11 +16,13 @@ function Salas() {
     return (
         <>
             <h2>Salas</h2>
-            <ul>
+            <ul className="space-y-2">
                 {salas.map(sala => 
-                    <li key={sala.id}>
-                        {sala.nombre} - {sala.capacidad} personas
-                        {sala.ubicacion && <span> · {sala.ubicacion}</span>}
+                    <li key={sala.id} className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-white p-3 shadow">
+                        <span>
+                            {sala.nombre} - {sala.capacidad} personas
+                            {sala.ubicacion && <span> · {sala.ubicacion}</span>}
+                        </span>
                         <button onClick={() => setElegida(sala)}>Ver reservas</button>
                     </li>
                 )}
