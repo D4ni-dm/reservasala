@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @layer base {
-    body   { @apply bg-slate-100 text-slate-900; }
+    body   { @apply bg-slate-50 text-slate-900; }
     h1     { @apply text-3xl font-bold; }
     h2     { @apply mt-6 mb-2 text-xl font-semibold; }
     h3     { @apply mt-6 mb-2 text-lg font-semibold; }

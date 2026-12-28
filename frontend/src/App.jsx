@@ -8,7 +8,7 @@ function App() {
   return (
     <div className="flex min-h-screen flex-col">
       <header className="border-b border-slate-200 bg-white">
-        <div className="flex items-center justify-between p-4">
+        <div className="flex items-center justify-between p-4 mx-auto max-w-5xl gap-3">
           <h1 className="text-xl">ReservaSala</h1>
           {auth.usuario && (
             <div className="flex items-center gap-3">
@@ -18,8 +18,17 @@ function App() {
           )}
         </div>
       </header>
+      
+      {auth.usuario && (
+        <section className="bg-blue-900 text-white">
+          <div className="mx-auto max-w-5xl px-4 py-8">
+            <h2 className="mt-0 text-2xl">Reserva tu sala en segundos</h2>
+            <p>Consulta la disponibilidad y evita solapes</p>
+          </div>
+        </section>
+      )}
 
-      <main className="mx-auto w-full max-w-2xl flex-1 p-4">   
+      <main className="mx-auto w-full max-w-5xl flex-1 p-4">   
         {!auth.usuario && <LoginForm />} 
         {auth.usuario && (
             <Salas />
