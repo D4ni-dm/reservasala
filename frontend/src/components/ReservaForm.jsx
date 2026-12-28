@@ -34,7 +34,8 @@ function ReservaForm({ sala, onCreada }) {
     }
 
     return (
-        <form onSubmit={enviar} className="mt-4 flex flex-col gap-2 rounded-lg bg-white p-4 shadow">
+        <form onSubmit={enviar} className="flex flex-col gap-2 rounded-xl bg-white p-4 shadow-sm">
+            <h3 className="m-0">Nueva reserva</h3>
             <label htmlFor="titulo">Título</label>
             <input id="titulo" type="text" value={titulo} onChange={e => setTitulo(e.target.value)} />
             {campos.titulo && <p role="alert">{campos.titulo}</p>}
@@ -45,7 +46,7 @@ function ReservaForm({ sala, onCreada }) {
             <input id="fin" type="datetime-local" value={fin} onChange={e => setFin(e.target.value)} />
             {campos.fin && <p role="alert">{campos.fin}</p>}
             {error && <p role="alert">{error}</p>}
-            <button type="submit" disabled={enviando}>Reservar</button>
+            <button type="submit" disabled={enviando} className="mt-2">Reservar</button>
         </form>
     )
 }

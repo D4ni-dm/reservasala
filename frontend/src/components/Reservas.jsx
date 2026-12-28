@@ -31,22 +31,27 @@ function Reservas({ sala }) {
     const deLaSala = reservas.filter(c => c.salaId === sala.id).sort((a, b) => a.inicio.localeCompare(b.inicio))
 
     return (
-        <>
-            <h3>Reservas de la {sala.nombre}</h3>
-            {error && <p role="alert">{error}</p>}
-            {deLaSala.length === 0 
-                ? <p>No hay reservas todavía</p>
-                : <ul className="space-y-2">
-                    {deLaSala.map(reserva =>                  
-                        <li key={reserva.id} className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-white p-3 shadow">
-                            <span>{reserva.titulo} ({reserva.responsable}): de {formatear(reserva.inicio)} a {formatear(reserva.fin)}</span>
-                            {String(reserva.usuarioId) === auth.usuario.sub && <button onClick={() => cancelar(reserva.id)}>Cancelar</button>}               
-                        </li>
-                    )}
-                </ul>
-            }
+        <div className="mt-6 grid items-start gap-6 lg:grid-cols-[3fr_2fr]">
+            <section className="rounded-xl bg-white p-5 shadow-sm">
+                <h3 className="m-0">Reservas de la {sala.nombre}</h3>
+                {error && <p role="alert">{error}</p>}
+                {deLaSala.length === 0 
+                    ? <p>No hay reservas todavía</p>
+                    : <ul className="divide-y divide-slate-200">
+                        {deLaSala.map(reserva =>                  
+                            <li key={reserva.id} className="flex items-center justify-between gap-3 py-3">
+                                <span>
+                                    <span className="block font-medium">{reserva.titulo}</span>
+                                    <span className="block text-sm text-slate-600">{reserva.responsable}: de {formatear(reserva.inicio)} a {formatear(reserva.fin)}</span>
+                                </span>
+                                {String(reserva.usuarioId) === auth.usuario.sub && <button onClick={() => cancelar(reserva.id)} className="border border-red-300 bg-white text-red-700 hover:bg-red-50">Cancelar</button>}
+                            </li>
+                        )}
+                    </ul>
+                }
+                </section>
             <ReservaForm sala={sala} onCreada={nueva => setReservas([...reservas, nueva])} />
-        </>
+        </div>
     )
 }
 
